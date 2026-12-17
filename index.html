@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src https://accounts.google.com/gsi/ https://script.google.com https://script.googleusercontent.com; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
+<title>Trading journal</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="signin" class="signin">
+  <h1>Trading journal</h1>
+  <p id="signinText">Sign in to open your journal.</p>
+  <div id="googleButton"></div>
+  <p id="signinError" class="error" role="alert" hidden></p>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <h1>Trading journal</h1>
+    <nav aria-label="Pages" class="seg" id="views">
+      <button type="button" data-view="entry">New entry</button>
+      <button type="button" data-view="recent">Recent</button>
+      <button type="button" data-view="week">My week</button>
+    </nav>
+    <button type="button" class="plain" id="signout">Sign out</button>
+  </header>
+  <p id="demoNote" class="notice" hidden>Demo. Nothing you enter here is saved.</p>
+
+  <main id="viewEntry">
+    <div class="entry-head">
+      <p id="ruleNow" class="rule-now"></p>
+      <div class="seg" role="group" aria-label="How to log" id="modes">
+        <button type="button" data-mode="Speak" id="speakTab">Speak</button>
+        <button type="button" data-mode="Log">Log</button>
+      </div>
+    </div>
+    <div id="entry" class="entry">
+      <section class="speak-panel" id="speakPanel">
+        <label for="said">Tell me about the trade</label>
+        <textarea id="said" rows="5" maxlength="5000"></textarea>
+        <div class="mic-row">
+          <button type="button" id="mic" class="mic" aria-label="Start speaking">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+          </button>
+          <span id="micHint" role="status"></span>
+        </div>
+      </section>
+      <div id="review" class="review"></div>
+    </div>
+    <section id="finish" class="card finish" hidden>
+      <div>
+        <h2 id="strengthLabel">How strong were the feelings?</h2>
+        <div id="levels" class="levels" role="group" aria-labelledby="strengthLabel"></div>
+      </div>
+      <div>
+        <h2 id="whenLabel">When did I take the trade?</h2>
+        <div class="pair">
+          <input type="date" id="tradeDate" aria-label="Trade date">
+          <input type="time" id="tradeTime" aria-label="Trade time">
+        </div>
+        <p class="hint">Change this if I am logging it later.</p>
+      </div>
+      <div>
+        <h2><label for="dayAmount">That day's total profit or loss</label> <span class="light">(optional)</span></h2>
+        <div class="pair">
+          <select id="daySign" aria-label="Profit or loss"><option>Made</option><option>Lost</option></select>
+          <input type="text" id="dayAmount" inputmode="decimal" autocomplete="off" placeholder="₹">
+        </div>
+        <p class="hint" id="dayHint"></p>
+      </div>
+      <div id="noteBox" class="wide">
+        <h2><label for="note">Anything to add?</label> <span class="light">(optional)</span></h2>
+        <textarea id="note" rows="2" maxlength="2000"></textarea>
+      </div>
+      <p id="saveError" class="error wide" role="alert" hidden></p>
+      <button type="button" id="save" class="save wide">Save this trade</button>
+    </section>
+  </main>
+
+  <main id="viewRecent" hidden></main>
+  <main id="viewWeek" hidden></main>
+</div>
+
+<noscript>This page needs JavaScript.</noscript>
+<script src="config.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
